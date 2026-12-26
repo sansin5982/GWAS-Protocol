@@ -1,6 +1,0 @@
-name: regenie
-channels:
-  - conda-forge
-  - bioconda
-dependencies:
-  - regenie=4.1.3
