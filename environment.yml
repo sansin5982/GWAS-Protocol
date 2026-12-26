@@ -1,0 +1,24 @@
+# REGENIE needs older libraries than R, so it lives in its own small environment (see README).
+name: gwas-book
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  # genetics programs
+  - plink=1.90
+  - plink2=2.0.0b1
+  - beagle=5.5
+  - bcftools=1.24
+  - gcta=1.94.1
+  # R and its packages
+  - r-base=4.4.3
+  - r-data.table=1.18
+  - r-ggplot2=4.0
+  - r-patchwork=1.3
+  - r-ggrepel=0.9
+  - r-ragg=1.5
+  - r-knitr=1.52
+  - r-susier=0.14
+  - r-coloc=5.2
+  # workflow
+  - snakemake-minimal=9.27

@@ -1,0 +1,11 @@
+work/
+results/
+data/download/
+data/raw_expression/
+workflow/out/
+.snakemake/
+_site/
+.jekyll-cache/
+.Rhistory
+.RData
+.DS_Store

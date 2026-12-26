@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this book or its code, please cite it as below, together with the original data papers."
+title: "GWAS from Zero: a step-by-step book with real data"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Sandeep Kumar
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT

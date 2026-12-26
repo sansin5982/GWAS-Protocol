@@ -1,114 +1,132 @@
-# GWAS Protocol
-### A Comprehensive, Step-by-Step Guide to Genome-Wide Association Studies
+# GWAS from Zero: a step-by-step book with real data
 
-**Author:** Sandeep Kumar Singh, PhD
+Learn genome-wide association studies (GWAS) from the first question to the final figure. The book is written for students who start from zero. Every idea comes with a picture from daily life, every formula is worked out with real numbers, and every chapter ends with questions and answers.
 
-**[📖 Read the GWAS Protocol Online](https://sansin5982.github.io/GWAS-Protocol/)**
+**One story runs through the book.** *ORMDL3* is a gene linked to childhood asthma. We measure how active it is in real people, search the whole genome for the reason, and find it.
 
----
+**All results come from real public data.** The genotypes come from the HapMap 3 project. The trait is gene activity measured in the same people. The well-known HapMap tutorial uses a simulated disease; this book does not.
 
-## About This Project
+![Road map](figures/fig01_roadmap.png)
 
-**GWAS Protocol** is an evolving, open educational resource designed to provide a systematic understanding of genome-wide association studies (GWAS), from fundamental concepts in human genetics and genetic epidemiology to practical statistical analysis and interpretation of genomic findings.
+## Quick start
 
-The project emphasizes both **theoretical understanding and hands-on implementation**, with explanations of why each analytical step is necessary, how it is performed, and how its results should be interpreted.
+You need Linux, macOS, or Windows with WSL.
 
-Our objective is to bridge the gap between conceptual knowledge and practical GWAS analysis, particularly for researchers and students beginning their work in statistical genetics and computational genomics.
+```bash
+# In the folder of this repository:
+conda env create -f environment.yml
+conda env create -f environment-regenie.yml
+conda activate gwas-book
+export PATH="$PATH:$(conda info --base)/envs/regenie/bin"
+bash scripts/00_download.sh          # genotypes, about 60 MB
+Rscript scripts/render.R             # runs every chapter and rebuilds all results
+```
 
-## Key Features
+Chapters 1 to 5 need only R and the small files in `data/`. A normal laptop with 8 GB of memory is enough for everything.
 
-- **Step-by-step explanations:** Concepts are introduced progressively, from introductory genetics to advanced GWAS methodology.
-- **Statistical foundations:** Genetic association models, hypothesis testing, effect estimates, statistical significance, and interpretation.
-- **Practical workflows:** Command-line and R-based examples illustrating GWAS analytical procedures.
-- **Genotype quality control:** Principles and methods for identifying problematic samples and genetic variants.
-- **Reproducibility:** Emphasis on documenting commands, software versions, quality-control decisions, and analytical outputs.
-- **Biological interpretation:** Connecting statistical associations to genetic and biological questions.
-- **Progressive learning:** Material structured to support both independent study and classroom instruction.
+## Contents
 
-## Who Is This Resource For?
+### Part 1. The basics
 
-This resource is intended for:
+No computer needed. Read these first.
 
-- Graduate students and early-career researchers in genetics, genomics, and bioinformatics.
-- Researchers in genetic epidemiology, public health, and biomedical sciences.
-- Computational biologists and data scientists interested in genetic association studies.
-- Professionals seeking a practical introduction to GWAS analytical methods.
-
-No advanced GWAS experience is assumed for the introductory chapters. Familiarity with basic statistics, genetics, and R is helpful.
-
-## Topics Covered and Planned
-
-| Learning area | Major topics |
+| Chapter | You will learn |
 |---|---|
-| GWAS fundamentals | Genetic variation, SNPs, alleles, genotype data, and GWAS principles |
-| Study design | Case-control studies, quantitative traits, phenotypes, and covariates |
-| Statistical methods | Linear regression, logistic regression, and genetic association models |
-| Genotype quality control | Sample-level and variant-level quality-control procedures |
-| Population structure | Ancestry, population stratification, relatedness, and principal components |
-| Association analysis | GWAS testing, effect estimates, and statistical interpretation |
-| Results and visualization | Manhattan plots, Q–Q plots, and interpretation of association signals |
-| Advanced methods | Imputation, downstream analysis, and other methodological extensions |
+| [Chapter 1. The question a GWAS asks](chapters/01_the_question_a_gwas_asks.md) | What a GWAS is, with one real SNP and one real picture |
+| [Chapter 2. DNA, genes and genotypes](chapters/02_dna_genes_and_genotypes.md) | SNP, allele, genotype, dosage |
+| [Chapter 3. How variants behave in a population](chapters/03_how_variants_behave_in_a_population.md) | Allele frequency, Hardy–Weinberg, LD, all by hand |
+| [Chapter 4. The trait, the design and the confounders](chapters/04_the_trait_the_design_and_the_confounders.md) | Trait, confounding, power, study design |
+| [Chapter 5. The statistics you need, by hand](chapters/05_the_statistics_you_need_by_hand.md) | Slope, standard error, p-value and the 5 × 10⁻⁸ limit, by hand |
 
-**Note:** This is a developing educational project. Some topics are available in published chapters, while others are planned for future additions.
+### Part 2. Set up
 
-## Software and Analytical Tools
+Files, programs and the command line.
 
-The tutorials introduce tools commonly used in GWAS research, including:
+| Chapter | You will learn |
+|---|---|
+| [Chapter 6. Your tools and your files](chapters/06_your_tools_and_your_files.md) | PLINK, R, and the .bed/.bim/.fam files |
 
-- **R:** Statistical analysis, data processing, and visualization.
-- **PLINK:** Genotype data management, quality control, and association testing.
-- **Command-line environments:** File inspection, data manipulation, and reproducible workflows.
+### Part 3. Clean the data
 
-Additional tools may be introduced as the project progresses.
+Which people and which SNPs can you trust?
 
-## Getting Started
+| Chapter | You will learn |
+|---|---|
+| [Chapter 7. Quality control 1: can I trust each person's data?](chapters/07_quality_control_1.md) | Missingness, sex check, heterozygosity |
+| [Chapter 8. Quality control 2: who is related to whom?](chapters/08_quality_control_2.md) | IBD, hidden relatives; a real sibling pair |
+| [Chapter 9. Quality control 3: can I trust each SNP?](chapters/09_quality_control_3.md) | Call rate, MAF, Hardy–Weinberg filters |
+| [Chapter 10. Ancestry: finding structure with PCA](chapters/10_ancestry.md) | PCA of 957 people from 11 populations |
 
-The easiest way to use this resource is through the published online book:
+### Part 4. Imputation
 
-**[Open the GWAS Protocol Book](https://sansin5982.github.io/GWAS-Protocol/)**
+Filling in the SNPs that were not measured.
 
-We recommend beginning with the introductory chapters and progressing sequentially through study design, statistical methods, genotype quality control, and association analysis.
+| Chapter | You will learn |
+|---|---|
+| [Chapter 11. Imputation: the idea](chapters/11_imputation.md) | Phasing, reference panels, dosages |
+| [Chapter 12. Imputation in practice, and how good it is](chapters/12_imputation_in_practice_and_how_good_it_is.md) | Hide 80% of the SNPs, impute them, compare with the truth |
 
-Where practical examples are provided, we recommend recording the input data, software versions, commands, parameters, outputs, and analytical decisions to support reproducibility.
+### Part 5. Test
 
-## Reproducibility and Data Use
+The GWAS itself, and how to know if it is right.
 
-Examples may use simulated teaching datasets, publicly accessible research datasets, or illustrative calculations, depending on the chapter.
+| Chapter | You will learn |
+|---|---|
+| [Chapter 13. Your first GWAS: a trait measured as a number](chapters/13_your_first_gwas.md) | Linear regression with PLINK, reading the output |
+| [Chapter 14. Case–control GWAS: yes/no traits](chapters/14_case_control_gwas.md) | Odds ratios by hand, separation, Firth regression |
+| [Chapter 15. Reading the pictures: Manhattan, QQ and λ](chapters/15_reading_the_pictures.md) | Manhattan plot, QQ plot, λ; a healthy and a sick GWAS |
+| [Chapter 16. Ancestry and relatives: PCs and mixed models](chapters/16_ancestry_and_relatives.md) | PCs, GCTA and REGENIE: 448 false signals become 1 true one |
+| [Chapter 17. Replication and meta-analysis](chapters/17_replication_and_meta_analysis.md) | Forest plots in eight populations, meta-analysis by hand |
 
-Simulated examples should not be interpreted as empirical research findings. Real-data analyses should document dataset provenance, access conditions, reference genome builds, sample and variant counts, and quality-control decisions.
+### Part 6. Explain and report
 
-## Project Status
+From a signal to a variant, a gene and a paper.
 
-**Status: Under active development**
+| Chapter | You will learn |
+|---|---|
+| [Chapter 18. From many SNPs to one locus](chapters/18_from_many_snps_to_one_locus.md) | Clumping, regional plot, conditional analysis |
+| [Chapter 19. Fine-mapping: which SNP does the work?](chapters/19_fine_mapping.md) | Bayes factors by hand, credible sets, SuSiE |
+| [Chapter 20. From variant to gene to disease: colocalisation](chapters/20_from_variant_to_gene_to_disease.md) | Does the same variant act on ORMDL3 and asthma? |
+| [Chapter 21. Report it, repeat it, and go further](chapters/21_report_it_repeat_it_and_go_further.md) | Methods text, checklist, privacy, next steps |
 
-The GWAS Protocol is being developed progressively. Chapters may be expanded, corrected, or updated to reflect methodological developments and improvements in the practical tutorials.
+**Companion pages:** [Protocol](PROTOCOL.md) · [Glossary](GLOSSARY.md) · [References](REFERENCES.md) · [Data sources](data/README.md)
 
-## Feedback and Contributions
+## What you will see with your own eyes
 
-Suggestions, corrections, and methodological feedback are welcome.
+| What we did | What happened | Chapter |
+|---|---|---|
+| GWAS of *ORMDL3* activity in 107 people | One tower, on chromosome 17, exactly where the gene is (p = 2 × 10⁻¹⁰, λ = 1.00) | 13, 15 |
+| Checked relatedness among "unrelated" people | A hidden pair of full siblings | 8 |
+| Hid 80% of the SNPs of chromosome 17 and imputed them | Mean r² with the truth 0.78, from a reference of only 55 people | 12 |
+| Compared "percent correct" with r² for rare SNPs | 96% correct, but r² only 0.65. Percent correct is misleading | 12 |
+| Mixed eight populations without correction | 448 of 14,244 SNPs "significant", λ = 6.3. With ancestry components: 1 SNP, λ = 1.02 | 15, 16 |
+| Left one unmeasured value in the data | A false hit with p = 10⁻³⁵, carried by one person | 4, 17 |
+| Repeated a European signal in Gujarati Indians and six other groups | *USP48*: same direction in all eight. *ATP5MK*: no clear effect in the three African groups | 17 |
+| Asked if one variant explains *ORMDL3* and childhood asthma | Undecided (H3 64%, H4 36%). We report it as it is | 20 |
 
-Readers can submit feedback through the GitHub repository's **Issues** section:
+## What is in the repository
 
-[Report an Issue or Suggest an Improvement](https://github.com/sansin5982/GWAS-Protocol/issues)
+| Folder | Content |
+|---|---|
+| `chapters/` | The book pages (made from `rmd/`) |
+| `rmd/` | The source: text, code and calculations of each chapter |
+| `scripts/` | Download, data preparation, plotting helpers, rendering |
+| `workflow/` | The core GWAS as a Snakemake workflow, ready for your own data |
+| `figures/` | All figures, 300 dpi PNG |
+| `data/` | Small tables: traits, gene positions, the asthma region |
 
-## Responsible Use and AI Assistance
+## Publish as a website
 
-AI-assisted tools may be used to support drafting, language refinement, coding explanations, and educational material development.
+On GitHub: **Settings → Pages → Deploy from a branch → `main`, `/ (root)`**. No other setup is needed.
 
-Scientific accuracy, methodological choices, code validation, interpretation, and final editorial responsibility remain with the author. Readers should independently verify analytical procedures before applying them to research data.
+## Limits
 
-## Citation
+The sample is small on purpose (107 people). It works because gene activity can have very strong genetic effects; a disease GWAS needs thousands of people. The imputation uses a tiny reference panel to teach the method. LD Score regression, the X chromosome and rare variants are explained or mentioned, but not analysed. The linked asthma result is an open question, not a proven mechanism.
 
-If this educational resource supports research, teaching, or training, please acknowledge the project and link to the online book.
+## Author
 
-**Project:** GWAS Protocol  
-**Author:** Sandeep Kumar Singh, PhD  
-**Website:** https://sansin5982.github.io/GWAS-Protocol/
+**Dr. Sandeep Kumar Singh**, MPH, PhD in Public Health (USA), Postdoc (USA and Denmark)
 
-A formal citation format may be added when a versioned release or DOI becomes available.
+## Licence and citation
 
----
-
-**GWAS Protocol — Building a reproducible understanding of genome-wide association studies, one chapter at a time.**
-
-
+Code: MIT. Text and figures: CC BY 4.0. See `LICENSE` and `CITATION.cff`. The data belong to the original studies; please cite them ([data/README.md](data/README.md)).

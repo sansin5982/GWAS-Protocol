@@ -1,0 +1,27 @@
+theme: jekyll-theme-cayman
+title: "GWAS from Zero"
+description: "A step-by-step book on genome-wide association studies, with real data"
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+relative_links:
+  enabled: true
+  collections: false
+include:
+  - chapters/
+exclude:
+  - data/
+  - scripts/
+  - rmd/
+  - work/
+  - workflow/
+  - environment.yml
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
