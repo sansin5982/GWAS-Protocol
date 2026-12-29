@@ -48,6 +48,28 @@ It is like tossing two coins. Two heads: p × p. One of each: p × q, in two pos
 
 The last column adds up to 1.14. This is a chi-square value with one degree of freedom, and it gives p = 0.29. The observed counts are close to the expected ones.
 
+### Can heterozygosity be more than 50%?
+
+Look at the CT row again. More than half of our people are CT. Is that allowed? Yes, because there are two different numbers.
+
+**Expected heterozygosity** is calculated from the allele frequencies. For a SNP with two alleles it is 2pq, and it can never be more than 0.50:
+
+| p | q | 2pq |
+|---|---|---|
+| 0.1 | 0.9 | 0.18 |
+| 0.3 | 0.7 | 0.42 |
+| **0.5** | **0.5** | **0.50, the maximum** |
+| 0.7 | 0.3 | 0.42 |
+| 0.9 | 0.1 | 0.18 |
+
+**Observed heterozygosity** is a count of people. It has no such limit. If every person were CT, it would be 100%.
+
+$$\text{observed}=\frac{59}{107}=0.551\qquad\text{expected}=2\times0.509\times0.491=0.500$$
+
+Toss a fair coin 107 times. You expect 53.5 heads, but 59 heads would surprise nobody. The same is true here. The test above gave a p-value of 0.29, so chance explains the small excess easily.
+
+**When should you worry?** When the excess is large and its p-value is very small. The usual reason is technical: the probe reads two similar places in the genome, and people who are CC or TT are wrongly called CT.
+
 **Why do we care?** A large departure often means that the *laboratory* misread the SNP. For example, if the machine calls many CT people CC, there will be too few heterozygotes. So HWE is a smoke alarm for bad SNPs (Chapter 9). An exact version of this test is preferred, because the simple chi-square test is unreliable when an allele is rare ([Wigginton et al. 2005](https://doi.org/10.1086/429864)).
 
 ## Linkage disequilibrium (LD)
@@ -103,12 +125,14 @@ LD differs between populations. African populations are older and have shorter b
 
 1. In 100 people, 49 are AA, 42 AG and 9 GG. What is the frequency of G? Does this fit HWE?
 2. Two SNPs have r² = 1. You measured only the first. What do you lose?
+3. In 100 people, 25 are AA, 50 AG and 25 GG. In another 100 people, all 100 are AG. What is the expected heterozygosity in each group? Which group worries you?
 
 <details markdown="1">
 <summary>Answers</summary>
 
 1. (2 × 9 + 42) / 200 = 0.30. Expected: 0.7² × 100 = 49, 2 × 0.7 × 0.3 × 100 = 42, 0.3² × 100 = 9. A perfect fit.
 2. Nothing for finding the signal. But you cannot say which of the two SNPs causes it.
+3. G has a frequency of 0.5 in both groups, so 50% is expected in both. The first group fits perfectly. In the second, 100% are heterozygous: suspect a laboratory error.
 
 </details>
 
